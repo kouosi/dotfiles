@@ -2,7 +2,7 @@
 
 set -o vi
 bind 'set show-all-if-ambiguous on'
-bind 'TAB:menu-complete'
+# bind 'TAB:menu-complete'
 
 ### Alias
 ## start WM
@@ -100,6 +100,8 @@ unset -v C_BLACK CB_BLACK C_RED CB_RED C_GREEN CB_GREEN C_YELLOW CB_YELLOW \
 # 	. /usr/share/bash-completion/bash_completion
 
 ## Source bash-completion, if available
-for file in ~/.local/bin/_*.bash; do
-	[[ -f "$file" ]] && . "$file"
-done
+if compgen -G ~/.local/bin/_*.bash > /dev/null; then
+	for file in ~/.local/bin/_*.bash; do
+		[[ -f "$file" ]] && . "$file"
+	done
+fi

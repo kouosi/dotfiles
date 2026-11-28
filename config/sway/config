@@ -34,8 +34,8 @@ exec_always wlsunset -t 4500 -T 5000
 exec_always mako
 # exec_always foot -s
 # if void_linux
-# exec pipewire
-# exec wireplumber
+exec pipewire
+exec wireplumber
 # endif
 exec lxqt-policykit-agent
 # exec brightnessctl set  20%
@@ -70,7 +70,7 @@ input "type:mouse" {
 input "type:keyboard" {
 	repeat_delay 400
 	repeat_rate 50
-	xkb_layout gb
+	xkb_layout us
 }
 
 #########################################################

@@ -75,7 +75,8 @@ get_brightness() {
 
 # Wi-Fi
 get_wifi() {
-	local wifi_name=$(nmcli -t -f active,ssid dev wifi | grep '^yes' | cut -d':' -f2)
+	# local wifi_name=$(nmcli -t -f active,ssid dev wifi | grep '^yes' | cut -d':' -f2)
+	local wifi_name=$(iwgetid -r)
 	local wifi
 	local wifi_icon
 	local wifi_strength
