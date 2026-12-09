@@ -1,4 +1,51 @@
+# Background (uncomment image to use a wallpaper instead of a flat color)
+color=32302f
+image=$XDG_CONFIG_HOME/.assets/wallpapers/nature/nature_7.jpg
+scaling=fill
+
+# Behaviour
 ignore-empty-password
 show-failed-attempts
-# no-unlock-indicator
-image=$XDG_CONFIG_HOME/.assets/wallpapers/nature/nature_7.jpg
+
+# Font
+font=CommitMono Nerd Font
+font-size=18
+
+# Indicator
+indicator-radius=128
+indicator-thickness=32
+
+# Ring
+ring-color=665c54
+ring-clear-color=a9b665
+ring-ver-color=4e9699
+ring-wrong-color=ea6962
+ring-caps-lock-color=d8a657
+
+# Inside circle
+inside-color=3c3836
+inside-clear-color=3c3836
+inside-ver-color=3c3836
+inside-wrong-color=3c3836
+inside-caps-lock-color=3c3836
+
+# Key / backspace highlights
+key-hl-color=4e9699
+bs-hl-color=ea6962
+caps-lock-key-hl-color=d8a657
+caps-lock-bs-hl-color=ea6962
+
+# Separators and lines
+separator-color=111111
+line-color=111111
+line-clear-color=111111
+line-ver-color=111111
+line-wrong-color=111111
+line-caps-lock-color=111111
+
+# Text
+text-color=d4be98
+text-clear-color=a9b665
+text-ver-color=d4be98
+text-wrong-color=ea6962
+text-caps-lock-color=d8a657

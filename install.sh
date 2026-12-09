@@ -1,14 +1,55 @@
 #!/bin/sh
+set -e
 
-if [ "$1" = "--help" ] || [ "$1" = "-h" ]; then
-	echo "Usage: $0 [options]"
-	echo
-	echo "Options:"
-	echo "  -h, --help    Show this help message and exit"
-	exit 0
+VERBOSE=1; BLUE=""; RED=""; RESET=""
+for arg in "$@"; do
+	case "$arg" in
+	-h|--help)
+		echo "Usage: $0 [options]"
+		echo "  -q, --quiet    Do not print commands"
+		exit 0 ;;
+	-q|--quiet)   VERBOSE=0 ;;
+	esac
+done
+
+if [ -t 2 ] && [ -z "${NO_COLOR:-}" ] && [ "${TERM:-dumb}" != "dumb" ]; then
+	_colors=$(tput colors 2>/dev/null || echo 0)
+	if [ "$_colors" -ge 8 ] 2>/dev/null; then
+		BLUE=$(tput setaf 4)
+		RED=$(tput setaf 1)
+		RESET=$(tput sgr0)
+	fi
 fi
 
-set -xe
+run() {
+	if [ "$VERBOSE" = "1" ]; then
+		printf 'running $ %s%s%s\n' "$BLUE" "$*" "$RESET" >&2
+	fi
+	"$@"
+}
+
+replace_file() {
+	_rf_src=$1
+	_rf_dest=$2
+	if [ -e "$_rf_dest" ] || [ -L "$_rf_dest" ]; then
+		printf '%sDo you want to replace %s? [y/N] : %s' \
+			"$RED" "$_rf_dest" "$RESET" >&2
+		if ! read -r _rf_reply; then _rf_reply=""; fi
+		case "$_rf_reply" in
+			[yY]|[yY][eE][sS]) ;;
+			*)
+				printf '%sINFO: Not replacing %s%s\n' "$BLUE" "$_rf_dest" "$RESET" >&2
+				return 0
+				;;
+		esac
+	fi
+	_rf_dir=$(dirname -- "$_rf_dest")
+	if [ ! -d "$_rf_dir" ]; then
+		run mkdir -p "$_rf_dir"
+	fi
+	run cp "$_rf_src" "$_rf_dest"
+}
+
 echo $0
 
 # variables
@@ -19,31 +60,32 @@ export XDG_STATE_HOME="$HOME"/.local/state
 export LOCAL_BIN="$HOME"/.local/bin
 
 # make xdg dirs
-mkdir -p "$XDG_CONFIG_HOME"
-mkdir -p "$XDG_CACHE_HOME"
-mkdir -p "$XDG_DATA_HOME"
-mkdir -p "$XDG_STATE_HOME"
-mkdir -p "$LOCAL_BIN"
+run mkdir -p "$XDG_CONFIG_HOME"
+run mkdir -p "$XDG_CACHE_HOME"
+run mkdir -p "$XDG_DATA_HOME"
+run mkdir -p "$XDG_STATE_HOME"
+run mkdir -p "$LOCAL_BIN"
 
 # create files
-mkdir -p "$XDG_STATE_HOME"/bash
-mkdir -p "$XDG_CONFIG_HOME"/.assets
-touch "$XDG_STATE_HOME"/bash/history
-touch "$XDG_DATA_HOME"/gnupg
-touch "$XDG_DATA_HOME"/wget-hsts
-mkdir -p ~/Media/Pictures/Mpv/
-mkdir -p ~/Media/Musics/
-mkdir -p ~/Media/Videos/
-mkdir -p "$XDG_DATA_HOME"/vim/undo
-cp -iv config/git/config.local ~/.local/share/.git.config || echo "INFO: Not replacing git local config"
+run mkdir -p "$XDG_STATE_HOME"/bash
+run mkdir -p "$XDG_CONFIG_HOME"/.assets
+run touch "$XDG_STATE_HOME"/bash/history
+run touch "$XDG_DATA_HOME"/gnupg
+run touch "$XDG_DATA_HOME"/wget-hsts
+run mkdir -p ~/Media/Pictures/Mpv/
+run mkdir -p ~/Media/Musics/
+run mkdir -p ~/Media/Videos/
+run mkdir -p "$XDG_DATA_HOME"/vim/undo
+replace_file config/git/config.local "$XDG_DATA_HOME/.git.config"
+replace_file config/newsboat/urls "$XDG_CONFIG_HOME/newsboat/urls"
 
 # install all config
-stow config/ -t "$XDG_CONFIG_HOME"/
-stow .assets/ -t "$XDG_CONFIG_HOME"/.assets
-stow bash/ -t "$HOME"/
-stow scripts/ -t "$LOCAL_BIN"/
-ln -sr ./scripts/p "$LOCAL_BIN"/pw
+run stow config/ -t "$XDG_CONFIG_HOME"/
+run stow .assets/ -t "$XDG_CONFIG_HOME"/.assets
+run stow bash/ -t "$HOME"/
+run stow scripts/ -t "$LOCAL_BIN"/
+run ln -fsr ./scripts/p "$LOCAL_BIN"/pw
 
 # Create files after linked
-touch "$XDG_CONFIG_HOME"/ncmpcpp/error.log
-touch "$XDG_CONFIG_HOME"/mpd/playlists
+run touch "$XDG_CONFIG_HOME"/ncmpcpp/error.log
+run touch "$XDG_CONFIG_HOME"/mpd/playlists

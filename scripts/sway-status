@@ -32,9 +32,6 @@ get_battery() {
 	local battery_status="$(cat /sys/class/power_supply/BAT*/status)"
 	local battery
 	if [ "$battery_status" = "Charging" ]; then
-		if [ "$battery_info" -ge 80 ]; then
-			notify-send -t 5000 -u normal "Battery Full" "Please remove charger" -i foot -w
-		fi
 		battery="<span foreground='$C_GREEN'> $battery_info%</span>"
 	elif [ "$battery_status" = "Discharging" ]; then
 		local battery_icon
@@ -47,7 +44,6 @@ get_battery() {
 		elif [ "$battery_info" -ge 20 ]; then
 			battery_icon="<span foreground='$C_ORANGE'> "
 		else
-			notify-send -u critical -t 5000 "Battery Low ($battery_info%)" "Please plug to power supply" -i foot -w
 			battery_icon="<span foreground='$C_RED'> "
 		fi
 		battery="$battery_icon $battery_info%</span>"

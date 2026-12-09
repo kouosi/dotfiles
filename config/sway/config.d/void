@@ -1,0 +1,3 @@
+exec pipewire
+exec wireplumber
+exec brightnessctl set 20%

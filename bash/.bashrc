@@ -48,6 +48,7 @@ alias venv='source venv/bin/activate'
 # alias gdb='gdb -n -x "$XDG_CONFIG_HOME"/gdb/init'
 alias wget='wget --hsts-file="$XDG_DATA_HOME"/wget-hsts'
 alias adb='HOME="$XDG_DATA_HOME"/android adb'
+alias yt-feed='yt-dlp --print "https://www.youtube.com/feeds/videos.xml?channel_id=%(channel_id)s"'
 
 ## Workarounds
 export GPG_TTY=$(tty)

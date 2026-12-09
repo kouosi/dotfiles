@@ -12,8 +12,7 @@ config/cava/shaders/
 config/mpd/playlists
 config/ncmpcpp/error.log
 
-# tmux
-config/tmux/plugins
-
-# git
+# others
 config/git/credentials*
+config/newsboat/urls
+config/tmux/plugins
