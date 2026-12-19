@@ -1,14 +1,16 @@
 #!/bin/sh
 set -e
 
-VERBOSE=1; BLUE=""; RED=""; RESET=""
+VERBOSE=1; BLUE=""; RED=""; RESET=""; UNINSTALL=0
 for arg in "$@"; do
 	case "$arg" in
 	-h|--help)
 		echo "Usage: $0 [options]"
 		echo "  -q, --quiet    Do not print commands"
+		echo "  -u, --uninstall  Unlink configs and scripts (keeps folders and files)"
 		exit 0 ;;
 	-q|--quiet)   VERBOSE=0 ;;
+	-u|--uninstall) UNINSTALL=1 ;;
 	esac
 done
 
@@ -58,6 +60,19 @@ export XDG_CACHE_HOME="$HOME"/.cache
 export XDG_DATA_HOME="$HOME"/.local/share
 export XDG_STATE_HOME="$HOME"/.local/state
 export LOCAL_BIN="$HOME"/.local/bin
+
+# FIXME: Always add here when new file or folder are added to stow
+if [ "$UNINSTALL" = "1" ]; then
+	run stow -D config/ -t "$XDG_CONFIG_HOME"/
+	run stow -D .assets/ -t "$XDG_CONFIG_HOME"/.assets
+	run stow -D bash/ -t "$HOME"/
+	run stow -D scripts/ -t "$LOCAL_BIN"/
+	if [ -L "$LOCAL_BIN"/pw ]; then
+		run rm "$LOCAL_BIN"/pw
+	fi
+	echo "Uninstall complete."
+	exit 0
+fi
 
 # make xdg dirs
 run mkdir -p "$XDG_CONFIG_HOME"
