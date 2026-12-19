@@ -20,10 +20,6 @@ export HISTFILESIZE=800000 # in lines
 export HISTSIZE=8000
 export HISTTIMEFORMAT="%F %T "
 
-## Zig Lang
-export ZVM_PATH=/usr/zvm
-export PATH="$PATH":"$ZVM_PATH"/bin:"$ZVM_PATH"/self
-
 ## Rust Lang
 export RUSTUP_HOME="$XDG_DATA_HOME"/rustup
 export CARGO_HOME="$XDG_DATA_HOME"/cargo
@@ -59,7 +55,7 @@ export WINEPREFIX="$XDG_DATA_HOME"/wine
 export XKB_DEFAULT_OPTIONS=ctrl:nocaps #,ctrl:swapcaps # Remap caps lock key
 export _JAVA_AWT_WM_NONREPARENTING=1
 # export _JAVA_OPTIONS=-Djava.util.prefs.userRoot="$XDG_CONFIG_HOME"/java
-export QT_QPA_PLATFORMTHEME=qt6ct
+export QT_QPA_PLATFORMTHEME=kde
 export GTK_THEME=Adwaita:dark
 export PF_INFO="ascii os kernel uptime pkgs shell editor wm"
 export XDG_MENU_PREFIX=arch-

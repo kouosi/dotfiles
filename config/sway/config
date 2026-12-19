@@ -30,7 +30,7 @@ seat seat0 xcursor_theme breeze_cursors 24
 exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway
 exec batsignal -b -m 10 -w 30 -c 20 -d 5 -I ~/.config/.assets/icons/others/low-battery.png
 exec autotiling -w 1 3 5 7 9
-exec wlsunset -t 4500 -T 5000
+exec wlsunset -s 06:00 -S 18:00 -t 4200 -T 6500
 exec mako
 # exec foot -s
 exec lxqt-policykit-agent
@@ -83,7 +83,6 @@ bindsym $mod+Ctrl+w exec "random-wallpaper --remote"
 bindsym $mod+Shift+s exec "screenshot"
 bindsym $mod+Ctrl+s exec "screenshot -e"
 bindsym $mod+Shift+i exec "if [ -f /tmp/noidle ]; then rm -f /tmp/noidle; else : > /tmp/noidle; fi"
-bindsym $mod+c exec "grim"
 bindsym $mod+Alt+s exec "record-video"
 bindsym $mod+Alt+Escape exec "record-video --kill"
 bindsym $mod+g exec "scratch-pad"
@@ -95,14 +94,14 @@ floating_modifier $mod normal
 bindsym $mod+Shift+r reload
 bindsym $mod+Ctrl+Q exec swaynag -t warning -m 'Exit sway anyway?' -B 'Yes, exit sway' 'swaymsg exit'
 # Media controls
-bindsym XF86AudioRaiseVolume exec "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"
-bindsym XF86AudioLowerVolume exec "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
-bindsym Shift+XF86AudioRaiseVolume exec "wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%+"
-bindsym Shift+XF86AudioLowerVolume exec "wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%-"
-bindsym Ctrl+XF86AudioRaiseVolume exec "wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 5%+"
-bindsym Ctrl+XF86AudioLowerVolume exec "wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 5%-"
-bindsym Shift+Ctrl+XF86AudioRaiseVolume exec "wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 2%+"
-bindsym Shift+Ctrl+XF86AudioLowerVolume exec "wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 2%-"
+bindsym XF86AudioRaiseVolume exec "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"
+bindsym XF86AudioLowerVolume exec "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%-"
+bindsym Shift+XF86AudioRaiseVolume exec "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 2%+"
+bindsym Shift+XF86AudioLowerVolume exec "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 2%-"
+bindsym Ctrl+XF86AudioRaiseVolume exec "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SOURCE@ 5%+"
+bindsym Ctrl+XF86AudioLowerVolume exec "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SOURCE@ 5%-"
+bindsym Shift+Ctrl+XF86AudioRaiseVolume exec "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SOURCE@ 2%+"
+bindsym Shift+Ctrl+XF86AudioLowerVolume exec "wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SOURCE@ 2%-"
 bindsym XF86AudioMute exec "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
 bindsym XF86AudioMicMute exec "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
 bindsym XF86AudioPlay exec "playerctl play-pause"
@@ -249,10 +248,10 @@ bar {
 	height 20
 	position bottom
 	font pango:CommitMono Nerd Font 10
-	status_command sway-status
+	status_command i3status-rs # sway-status
 	colors {
 		statusline $col_text_light
-		background #222222
+		background #111111
 		# selector		border		background	text
 		focused_workspace	$col_focused	$col_focused	$col_text_dark
 		inactive_workspace	$col_unfocused	$col_unfocused	$col_text_light

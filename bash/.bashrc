@@ -10,14 +10,14 @@ alias start-dwl='dwl-status | dwl -s dwl-startup'
 alias start-gnome='XDG_SESSION_TYPE=wayland dbus-run-session gnome-session'
 alias start-kde='XDG_SESSION_TYPE=wayland dbus-run-session startplasma-wayland'
 alias start-river='river -log-level error 2>&1 | tee "$XDG_STATE_HOME"/river.log'
-alias start-sway='dbus-run-session sway'
+alias start-sway='dbus-run-session sway 2>&1 | tee "$XDG_STATE_HOME"/sway.log'
 
 ## cd
 alias ..='cd ..;pwd'
 alias ...='cd ../..;pwd'
 alias ....='cd ../../..;pwd'
 alias cf='cd $(fzf --walker=dir --height=30% --layout=reverse \
-	--walker-root="$HOME" --border-label="Search dirs" --border=rounded)'
+	--walker-root="." --border-label="Search dirs" --border=rounded)'
 
 ## Color output
 alias diff='diff --color=auto'
