@@ -1,0 +1,106 @@
+invert_scrolling = true
+
+[theme]
+theme = "gruvbox.toml"
+
+[icons]
+icons = "material-nf"
+
+[[block]]
+block = "scratchpad"
+[block.theme_overrides]
+idle_bg = "#b8bb26"
+
+[[block]]
+block = "packages"
+package_manager = ["xbps"] # "apk", "apt", "flatpak", "pacman", "xbps"
+format_up_to_date = ""
+[[block.click]]
+button = "right"
+update = true
+[[block.click]]
+button = "left"
+cmd = "$XDG_CONFIG_HOME/i3status-rust/list-updates.sh | wmenu -l10"
+
+[[block]]
+block = "memory"
+interval = 2
+format = " $icon $mem_used.eng(w:3,u:B,p:Mi)/$mem_total.eng(w:3,u:B,p:Gi) " # ($mem_total_used_percents.eng(w:2)) "
+format_alt = " $icon_swap $swap_used.eng(w:3,u:B,p:Mi)/$swap_total.eng(w:3,u:B,p:Gi) " # ($swap_used_percents.eng(w:2)) "
+
+[[block]]
+block = "cpu"
+interval = 2
+format = " $icon $utilization.eng(w:2,pad_with:0) "
+format_alt = " $icon $frequency{ $boost|} "
+info_cpu = 0
+warning_cpu = 50
+critical_cpu = 90
+
+[[block]]
+block = "temperature"
+format = " $icon $max max "
+format_alt = " $icon $min min, $max max, $average avg "
+chip = "*-isa-*"
+[block.theme_overrides]
+idle_bg = "#8ec07c"
+
+[[block]]
+block = "uptime"
+format = " $icon $uptime "
+[block.theme_overrides]
+idle_bg = "#b8bb26"
+
+[[block]]
+block = "net"
+format = " $icon $ssid $signal_strength "
+format_alt = " $icon ^icon_net_down $speed_down.eng(prefix:K) ^icon_net_up $speed_up.eng(prefix:K) $frequency "
+inactive_format = " $icon {$enabled{not connected}|switched off} "
+[block.theme_overrides]
+good_bg = "#83a598"
+
+[[block]]
+block = "sound"
+device_kind = "sink"
+format = " $icon {$volume.eng(w:1) |}"
+format_alt = " $icon {$volume.eng(w:1) |} $output_name "
+[block.theme_overrides]
+idle_bg = "#fabd2f"
+
+[[block]]
+block = "sound"
+device_kind = "source"
+format = " $icon {$volume.eng(w:1) |} "
+format_alt = " $icon {$volume.eng(w:1) |} $output_name "
+[block.active_port_mappings]
+"analog-input-rear-mic" = ""
+"analog-input-front-mic" = "ERR!"
+
+[[block]]
+block = "backlight"
+missing_format = ""
+format = " $icon $brightness "
+cycle = [5, 25, 50, 75, 100]
+[block.theme_overrides]
+idle_bg = "#8ec07c"
+
+[[block]]
+block = "battery"
+format = " $icon $percentage $power.eng(pad_with:0) {$time_remaining.dur(hms:true,min_unit:m) |} "
+full_format = " $icon $percentage {$time_remaining.dur(hms:true, min_unit:m) |}"
+empty_format = " $icon $percentage {$time_remaining.dur(hms:true, min_unit:m) |}"
+charging_format = " $icon $percentage "
+not_charging_format = " $icon  $percentage "
+driver = "upower"
+missing_format = ""
+good = 80
+[block.theme_overrides]
+idle_bg = "#83a598"
+
+[[block]]
+block = "time"
+interval = 60
+format = " $icon $timestamp.datetime(f:'%H:%M (%a %b-%d)')"
+[[block.click]]
+button = "left"
+cmd = "date | wmenu"

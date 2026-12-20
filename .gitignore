@@ -16,3 +16,5 @@ config/ncmpcpp/error.log
 config/git/credentials*
 config/newsboat/urls
 config/tmux/plugins
+*.bk
+*~

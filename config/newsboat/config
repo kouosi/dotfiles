@@ -1,5 +1,5 @@
 auto-reload yes
-cleanup-on-quit yes
+cleanup-on-quit no
 reload-threads 50
 
 browser "firefox %u"
