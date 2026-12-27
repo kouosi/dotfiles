@@ -3,6 +3,7 @@ screenshots
 effect-blur=7x5
 color=282828
 font="FiraCode Nerd Font"
+fa-font="Font Awesome 6 Free"
 
 # layout
 rows=2
