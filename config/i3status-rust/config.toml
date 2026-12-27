@@ -15,6 +15,7 @@ idle_bg = "#b8bb26"
 block = "packages"
 package_manager = ["xbps"] # "apk", "apt", "flatpak", "pacman", "xbps"
 format_up_to_date = ""
+interval = 3600
 [[block.click]]
 button = "right"
 update = true
@@ -37,19 +38,19 @@ info_cpu = 0
 warning_cpu = 50
 critical_cpu = 90
 
-[[block]]
-block = "temperature"
-format = " $icon $max max "
-format_alt = " $icon $min min, $max max, $average avg "
-chip = "*-isa-*"
-[block.theme_overrides]
-idle_bg = "#8ec07c"
+# [[block]]
+# block = "temperature"
+# format = " $icon $max max "
+# format_alt = " $icon $min min, $max max, $average avg "
+# chip = "*-isa-*"
+# [block.theme_overrides]
+# idle_bg = "#8ec07c"
 
-[[block]]
-block = "uptime"
-format = " $icon $uptime "
-[block.theme_overrides]
-idle_bg = "#b8bb26"
+# [[block]]
+# block = "uptime"
+# format = " $icon $uptime "
+# [block.theme_overrides]
+# idle_bg = "#b8bb26"
 
 [[block]]
 block = "net"

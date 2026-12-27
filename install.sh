@@ -92,7 +92,7 @@ run mkdir -p ~/Media/Musics/
 run mkdir -p ~/Media/Videos/
 run mkdir -p "$XDG_DATA_HOME"/vim/undo
 replace_file config/git/config.local "$XDG_DATA_HOME/.git.config"
-replace_file config/newsboat/urls "$XDG_CONFIG_HOME/newsboat/urls"
+replace_file config/newsboat/urls.example "$XDG_CONFIG_HOME/newsboat/urls"
 
 # install all config
 run stow config/ -t "$XDG_CONFIG_HOME"/

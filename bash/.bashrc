@@ -44,14 +44,14 @@ alias zigw='zig build --watch -fincremental --prominent-compile-errors'
 alias nmake='make -j$(nproc)'
 alias venv='source venv/bin/activate'
 
-## Others
+## Workarounds
 # alias gdb='gdb -n -x "$XDG_CONFIG_HOME"/gdb/init'
 alias wget='wget --hsts-file="$XDG_DATA_HOME"/wget-hsts'
 alias adb='HOME="$XDG_DATA_HOME"/android adb'
-alias yt-feed='yt-dlp -O "https://www.youtube.com/feeds/videos.xml?channel_id=%(channel_id)s # %(channel)s"'
+alias gpgtty='GPG_TTY=$(tty) gpg'
 
-## Workarounds
-export GPG_TTY=$(tty)
+## Others
+alias yt-feed='yt-dlp -O "https://www.youtube.com/feeds/videos.xml?channel_id=%(channel_id)s # %(channel)s"'
 
 ### Prompt
 ## Colors

@@ -1,0 +1,36 @@
+# appear
+screenshots
+effect-blur=7x5
+color=282828
+font="FiraCode Nerd Font"
+
+# layout
+rows=2
+indicator-radius=84
+indicator-thickness=16
+selection-label
+default-action=lock
+
+# normal colors
+ring-color=83a598ff
+inside-color=3c3836ee
+text-color=83a598ff
+line-color=00000000
+
+# selected colors
+ring-selection-color=458588ff
+inside-selection-color=282828cc
+text-selection-color=ebdbb2ff
+line-selection-color=00000000
+
+# actions
+lock-command="swaylock -f"
+logout-command="swaymsg exit"
+suspend-command="swaylock -f && { loginctl suspend || systemctl suspend; }"
+hibernate-command="swaylock -f && { loginctl hibernate || systemctl hibernate; }"
+poweroff-label=shutdown
+poweroff-command="loginctl poweroff || systemctl poweroff"
+reboot-command="loginctl reboot || systemctl reboot"
+reload-label=reload
+reload-command="swaymsg reload"
+cancel-label=cancel
