@@ -91,6 +91,7 @@ bindsym $mod+u exec "wtype continue -k Return"
 bindsym $mod+Shift+y exec "swaylock & sleep 1 && systemctl suspend"
 bindsym XF86PowerOff exec pgrep -x waylogout || waylogout
 bindsym $mod+Period exec "emoji-picker"
+bindsym $mod+Comma exec "unicode-menu"
 bindsym $mod+Shift+c kill
 floating_modifier $mod normal
 bindsym $mod+Shift+r reload

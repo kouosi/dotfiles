@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+dir="${XDG_CACHE_HOME:-$HOME/.cache}/unicode-menu"
+list="$dir/list"
+recent="$dir/recent"
+mkdir -p "$dir"
+touch "$recent"
+
+if [[ ! -s $list ]]; then
+	PYTHONIOENCODING=utf-8 python3 - > "$list.tmp" <<'PY'
+import sys, unicodedata as u
+
+for cp in range(0x20, sys.maxunicode + 1):
+	c = chr(cp)
+	name = u.name(c, "")
+	# CJK ideographs only have numbered names, so they can't be searched usefully
+	if not name or name.startswith(("CJK UNIFIED", "CJK COMPATIBILITY IDEOGRAPH", "TANGUT")):
+		continue
+	# show combining marks on a dotted circle so they are visible
+	shown = "\u25cc" + c if u.category(c).startswith("M") else c
+	print(f"{shown}   {name.lower()}   U+{cp:04X}")
+PY
+	mv "$list.tmp" "$list"
+fi
+
+input="$dir/input"
+cat "$recent" "$list" | awk '!seen[$0]++' > "$input"
+
+menu=${MENU:-'fuzzel --dmenu -i -l 15 -p char:'}
+choice=$(sh -c "$menu" < "$input")
+
+[[ $choice =~ U\+([0-9A-F]{4,6})$ ]] || exit 0
+char=$(PYTHONIOENCODING=utf-8 python3 -c 'import sys; print(chr(int(sys.argv[1], 16)), end="")' "${BASH_REMATCH[1]}")
+
+{ printf '%s\n' "$choice"; cat "$recent"; } | awk '!seen[$0]++ && ++n <= 20' > "$recent.tmp"
+mv "$recent.tmp" "$recent"
+
+printf '%s' "$char" | wl-copy
+wtype -- "$char"
